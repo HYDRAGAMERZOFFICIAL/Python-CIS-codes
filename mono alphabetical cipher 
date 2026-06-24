@@ -1,0 +1,38 @@
+# Monoalphabetic Cipher
+
+plain_alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+cipher_alphabet = "QWERTYUIOPASDFGHJKLZXCVBNM"
+
+def encrypt(text):
+    text = text.upper()
+    cipher = ""
+
+    for ch in text:
+        if ch.isalpha():
+            index = plain_alphabet.index(ch)
+            cipher += cipher_alphabet[index]
+        else:
+            cipher += ch
+
+    return cipher
+
+def decrypt(cipher):
+    cipher = cipher.upper()
+    plain = ""
+
+    for ch in cipher:
+        if ch.isalpha():
+            index = cipher_alphabet.index(ch)
+            plain += plain_alphabet[index]
+        else:
+            plain += ch
+
+    return plain
+
+plaintext = input("Enter Plain Text: ")
+
+ciphertext = encrypt(plaintext)
+print("\nEncrypted Text:", ciphertext)
+
+decrypted = decrypt(ciphertext)
+print("Decrypted Text:", decrypted)
