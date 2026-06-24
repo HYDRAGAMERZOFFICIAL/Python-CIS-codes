@@ -1,0 +1,73 @@
+def vigenere_encrypt(plaintext, keyword):
+    plaintext = plaintext.upper().replace(" ", "")
+    keyword = keyword.upper()
+
+    extended_key = ""
+    for i in range(len(plaintext)):
+        extended_key += keyword[i % len(keyword)]
+
+    cipher = ""
+
+    print("\nENCRYPTION PROCESS")
+    print("-" * 90)
+    print(f"{'PT':<5}{'P_Pos':<8}{'Key':<5}{'K_Pos':<8}{'Formula':<25}{'C_Pos':<8}{'CT'}")
+
+    for p, k in zip(plaintext, extended_key):
+        p_pos = ord(p) - 65
+        k_pos = ord(k) - 65
+
+        c_pos = (p_pos + k_pos) % 26
+        c_char = chr(c_pos + 65)
+
+        cipher += c_char
+
+        formula = f"({p_pos}+{k_pos}) mod 26"
+
+        print(f"{p:<5}{p_pos:<8}{k:<5}{k_pos:<8}{formula:<25}{c_pos:<8}{c_char}")
+
+    print("-" * 90)
+    print("Cipher Text:", cipher)
+
+    return cipher
+
+
+def vigenere_decrypt(ciphertext, keyword):
+    ciphertext = ciphertext.upper().replace(" ", "")
+    keyword = keyword.upper()
+
+    extended_key = ""
+    for i in range(len(ciphertext)):
+        extended_key += keyword[i % len(keyword)]
+
+    plaintext = ""
+
+    print("\nDECRYPTION PROCESS")
+    print("-" * 90)
+    print(f"{'CT':<5}{'C_Pos':<8}{'Key':<5}{'K_Pos':<8}{'Formula':<25}{'P_Pos':<8}{'PT'}")
+
+    for c, k in zip(ciphertext, extended_key):
+        c_pos = ord(c) - 65
+        k_pos = ord(k) - 65
+
+        p_pos = (c_pos - k_pos + 26) % 26
+        p_char = chr(p_pos + 65)
+
+        plaintext += p_char
+
+        formula = f"({c_pos}-{k_pos}+26) mod 26"
+
+        print(f"{c:<5}{c_pos:<8}{k:<5}{k_pos:<8}{formula:<25}{p_pos:<8}{p_char}")
+
+    print("-" * 90)
+    print("Recovered Plain Text:", plaintext)
+
+    return plaintext
+
+
+# Main Program
+plaintext = input("Enter Plain Text : ")
+keyword = input("Enter Keyword    : ")
+
+ciphertext = vigenere_encrypt(plaintext, keyword)
+
+vigenere_decrypt(ciphertext, keyword)
