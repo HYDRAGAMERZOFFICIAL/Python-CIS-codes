@@ -1,0 +1,23 @@
+plaintext = input("Enter Plain Text: ").upper()
+key = int(input("Enter Fixed Key: "))
+
+# Encryption
+cipher = ""
+
+for ch in plaintext:
+    if ch.isalpha():
+        p = ord(ch) - ord('A')
+        c = (p + key) % 26
+        cipher += chr(c + ord('A'))
+
+print("Cipher Text:", cipher)
+
+# Decryption
+plain = ""
+
+for ch in cipher:
+    c = ord(ch) - ord('A')
+    p = (c - key + 26) % 26
+    plain += chr(p + ord('A'))
+
+print("Decrypted Text:", plain)
