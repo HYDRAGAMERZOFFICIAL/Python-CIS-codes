@@ -1,0 +1,47 @@
+# Polyalphabetic Cipher (Vigenere Cipher) - Decryption
+
+def polyalphabetic_decipher(ciphertext, keyword):
+    ciphertext = ciphertext.upper().replace(" ", "")
+    keyword = keyword.upper()
+
+    # Extend keyword
+    extended_key = ""
+    for i in range(len(ciphertext)):
+        extended_key += keyword[i % len(keyword)]
+
+    print("\nPOLYALPHABETIC (VIGENERE) DECIPHER")
+    print("-" * 80)
+    print(f"Cipher Text : {ciphertext}")
+    print(f"Keyword     : {keyword}")
+    print(f"Extended Key: {extended_key}")
+
+    print("\nFormula:")
+    print("PlainText = (CipherText Position - Key Position + 26) mod 26")
+    print("-" * 80)
+
+    print(f"{'CT':<5}{'CT Pos':<10}{'Key':<5}{'Key Pos':<10}{'Calculation':<25}{'PT Pos':<10}{'PT'}")
+
+    plain_text = ""
+
+    for c, k in zip(ciphertext, extended_key):
+        c_pos = ord(c) - ord('A')
+        k_pos = ord(k) - ord('A')
+
+        p_pos = (c_pos - k_pos + 26) % 26
+        p_char = chr(p_pos + ord('A'))
+
+        plain_text += p_char
+
+        calc = f"({c_pos}-{k_pos}+26) mod 26"
+
+        print(f"{c:<5}{c_pos:<10}{k:<5}{k_pos:<10}{calc:<25}{p_pos:<10}{p_char}")
+
+    print("-" * 80)
+    print("Plain Text :", plain_text)
+
+
+# Input
+ciphertext = input("Enter Cipher Text : ")
+keyword = input("Enter Keyword     : ")
+
+polyalphabetic_decipher(ciphertext, keyword)
